@@ -1,0 +1,35 @@
+/* ====== Global Page Styles ====== */
+:host {
+  display: block;
+  min-height: 100vh;
+  background: #f5f7fa;
+  font-family: Arial, Helvetica, sans-serif;
+  color: #333;
+}
+
+/* ====== Layout Wrapper ====== */
+.app-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 20px;
+}
+
+/* ====== Header & Footer spacing ====== */
+app-header {
+  display: block;
+  margin-bottom: 20px;
+}
+
+app-footer {
+  display: block;
+  margin-top: 40px;
+  padding-top: 20px;
+  border-top: 1px solid #ddd;
+}
+
+/* ====== Responsive ====== */
+@media (max-width: 768px) {
+  .app-container {
+    padding: 10px;
+  }
+}

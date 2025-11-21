@@ -1,0 +1,33 @@
+<input 
+  type="text" 
+  [(ngModel)]="searchText" 
+  placeholder="Rechercher par titre ou catégorie..."
+  class="search-bar"
+/>
+
+<div *ngFor="let s of filteredSuggestions" class="suggestion-card">
+  <h3>{{ s.title }}</h3>
+  <p>{{ s.description }}</p>
+
+  <p><strong>Catégorie :</strong> {{ s.category }}</p>
+
+  <p><strong>Date :</strong> {{ s.date | date }}</p>
+
+  <span 
+    class="status"
+    [ngClass]="{
+      'status-acceptee': s.status === 'acceptee',
+      'status-refusee': s.status === 'refusee',
+      'status-en_attente': s.status === 'en_attente'
+    }"
+  >
+    {{ s.status }}
+  </span>
+
+  <div *ngIf="s.status !== 'refusee'">
+    <button class="like-btn" (click)="like(s)">Like ({{ s.likes }})</button>
+    <button class="favorite-btn" (click)="addToFavorites(s)">Ajouter aux favoris</button>
+  </div>
+
+  <hr />
+</div>

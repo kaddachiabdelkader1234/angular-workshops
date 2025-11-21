@@ -1,0 +1,106 @@
+/* ====== Search Bar ====== */
+.search-bar {
+  width: 100%;
+  max-width: 450px;
+  padding: 12px 15px;
+  margin: 20px auto;
+  display: block;
+  font-size: 16px;
+  border-radius: 8px;
+  border: 1px solid #ccc;
+  transition: 0.3s;
+}
+
+.search-bar:focus {
+  border-color: #1976d2;
+  box-shadow: 0 0 8px rgba(25, 118, 210, 0.4);
+}
+
+/* ====== Suggestion Card ====== */
+.suggestion-card {
+  background: #fff;
+  border-radius: 12px;
+  padding: 20px;
+  margin: 15px auto;
+  width: 90%;
+  max-width: 700px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.08);
+  border-left: 4px solid #1976d2;
+  animation: fadeIn 0.3s ease;
+}
+
+.suggestion-card h3 {
+  margin: 0;
+  font-size: 22px;
+  color: #1976d2;
+}
+
+.suggestion-card p {
+  margin: 8px 0;
+  font-size: 15px;
+  color: #444;
+}
+
+/* ====== Status Badges ====== */
+.status {
+  display: inline-block;
+  padding: 4px 10px;
+  border-radius: 6px;
+  font-size: 13px;
+  font-weight: 600;
+  margin-top: 5px;
+}
+
+.status-acceptee {
+  background: #d4edda;
+  color: #155724;
+}
+
+.status-refusee {
+  background: #f8d7da;
+  color: #721c24;
+}
+
+.status-en_attente {
+  background: #fff3cd;
+  color: #856404;
+}
+
+/* ====== Buttons ====== */
+button {
+  padding: 8px 14px;
+  margin-right: 10px;
+  margin-top: 10px;
+  border-radius: 6px;
+  border: none;
+  cursor: pointer;
+  font-size: 14px;
+  transition: 0.2s ease;
+}
+
+button:hover {
+  opacity: 0.8;
+}
+
+.like-btn {
+  background: #1976d2;
+  color: #fff;
+}
+
+.favorite-btn {
+  background: #ff9800;
+  color: #fff;
+}
+
+/* ====== Separator ====== */
+hr {
+  opacity: 0.3;
+  margin-top: 15px;
+}
+
+/* ====== Animation ====== */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(5px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+    
