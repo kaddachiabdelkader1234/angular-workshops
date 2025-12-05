@@ -1,0 +1,70 @@
+<div *ngIf="suggestion && suggestion.status === 'acceptee'" class="details-container">
+  <h2>📋 Détails de la suggestion</h2>
+  
+  <div class="detail-card">
+    <h3>{{ suggestion.title }}</h3>
+    
+    <div class="detail-row">
+      <strong>ID :</strong> <span class="badge">{{ suggestion.id }}</span>
+    </div>
+    
+    <div class="detail-row">
+      <strong>Description complète :</strong>
+      <p class="description">{{ suggestion.fullDescription || suggestion.description }}</p>
+    </div>
+    
+    <div class="detail-row">
+      <strong>Auteur :</strong> {{ suggestion.author || 'Non spécifié' }}
+    </div>
+    
+    <div class="detail-row">
+      <strong>Catégorie :</strong> <span class="category">{{ suggestion.category }}</span>
+    </div>
+    
+    <div class="detail-row" *ngIf="suggestion.priority">
+      <strong>Priorité :</strong> 
+      <span [ngClass]="{
+        'priority-high': suggestion.priority === 'Haute',
+        'priority-medium': suggestion.priority === 'Moyenne',
+        'priority-low': suggestion.priority === 'Basse'
+      }">
+        {{ suggestion.priority }}
+      </span>
+    </div>
+    
+    <div class="detail-row">
+      <strong>Date :</strong> {{ suggestion.date | date:'fullDate' }}
+    </div>
+    
+    <div class="detail-row">
+      <strong>Likes :</strong> {{ suggestion.likes }}
+    </div>
+    
+    <div class="detail-row">
+      <strong>Statut :</strong> 
+      <span class="status-acceptee">✅ Acceptée</span>
+    </div>
+    
+    <div class="detail-row">
+      <strong>Favori :</strong> 
+      <span *ngIf="suggestion.isFavorite" style="color: gold;">★ Oui</span>
+      <span *ngIf="!suggestion.isFavorite">Non</span>
+    </div>
+  </div>
+  
+  <div style="margin-top: 30px; text-align: center;">
+    <button [routerLink]="['/suggestions']" class="back-btn">
+      ← Retour à la liste des suggestions
+    </button>
+  </div>
+</div>
+
+<!-- Message si la suggestion n'est pas acceptée -->
+<div *ngIf="suggestion && suggestion.status !== 'acceptee'" class="error-container">
+  <h3>⛔ Accès non autorisé</h3>
+  <p>Cette suggestion n'est pas acceptée ou n'existe pas.</p>
+  <p>Redirection vers la liste des suggestions acceptées...</p>
+  <button [routerLink]="['/suggestions']" class="back-btn">
+    ← Retour immédiat
+  </button>
+</div>

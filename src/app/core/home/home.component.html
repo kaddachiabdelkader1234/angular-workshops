@@ -1,0 +1,92 @@
+<!-- home.component.html -->
+<div class="home-container">
+  <!-- Hero Section -->
+  <div class="hero">
+    <div class="hero-content">
+      <h1>💡 Suggestions Hub</h1>
+      <p class="subtitle">Share, Discover & Implement Great Ideas</p>
+      <p class="description">
+        A simple platform to submit suggestions, vote on ideas, and track their progress.
+      </p>
+      <div class="hero-buttons">
+        <a routerLink="/suggestions" class="btn btn-primary">
+          Browse Suggestions
+        </a>
+        <a routerLink="/suggestions" class="btn btn-secondary">
+          Submit Idea
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Quick Stats -->
+  <div class="stats">
+    <div class="stat-item">
+      <div class="stat-number">125</div>
+      <div class="stat-label">Active Ideas</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-number">42</div>
+      <div class="stat-label">Implemented</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-number">850+</div>
+      <div class="stat-label">Contributors</div>
+    </div>
+  </div>
+
+  <!-- How It Works -->
+  <div class="how-it-works">
+    <h2>How It Works</h2>
+    <div class="steps">
+      <div class="step">
+        <div class="step-icon">1️⃣</div>
+        <h3>Submit</h3>
+        <p>Share your idea with the community</p>
+      </div>
+      <div class="step">
+        <div class="step-icon">2️⃣</div>
+        <h3>Discuss</h3>
+        <p>Get feedback and improve your suggestion</p>
+      </div>
+      <div class="step">
+        <div class="step-icon">3️⃣</div>
+        <h3>Vote</h3>
+        <p>Community votes determine the best ideas</p>
+      </div>
+      <div class="step">
+        <div class="step-icon">4️⃣</div>
+        <h3>Implement</h3>
+        <p>Top suggestions get implemented</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Recent Activity -->
+  <div class="recent-activity">
+    <h2>Recent Activity</h2>
+    <div class="activity-list">
+      <div class="activity-item">
+        <span class="activity-icon">🎯</span>
+        <span>New suggestion submitted: "Office Renovation Ideas"</span>
+      </div>
+      <div class="activity-item">
+        <span class="activity-icon">✅</span>
+        <span>"Flexible Work Hours" suggestion was approved</span>
+      </div>
+      <div class="activity-item">
+        <span class="activity-icon">⭐</span>
+        <span>"Team Building Events" reached 50 likes</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Call to Action -->
+  <div class="cta">
+    <h2>Ready to contribute?</h2>
+    <p>Join our community and help make things better</p>
+    <a routerLink="/suggestions" class="btn btn-primary btn-large">
+      Get Started Now →
+    </a>
+  </div>
+</div>

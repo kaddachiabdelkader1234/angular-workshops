@@ -6,11 +6,15 @@
 />
 
 <div *ngFor="let s of filteredSuggestions" class="suggestion-card">
-  <h3>{{ s.title }}</h3>
+  <h3>
+    {{ s.title }}
+    <span *ngIf="s.isFavorite" style="color: gold; font-size: 20px; margin-left: 5px;">
+      🌟
+    </span>
+  </h3>
+
   <p>{{ s.description }}</p>
-
   <p><strong>Catégorie :</strong> {{ s.category }}</p>
-
   <p><strong>Date :</strong> {{ s.date | date }}</p>
 
   <span 
@@ -24,9 +28,19 @@
     {{ s.status }}
   </span>
 
-  <div *ngIf="s.status !== 'refusee'">
-    <button class="like-btn" (click)="like(s)">Like ({{ s.likes }})</button>
-    <button class="favorite-btn" (click)="addToFavorites(s)">Ajouter aux favoris</button>
+  <!-- Bouton Details UNIQUEMENT pour les suggestions acceptées -->
+  <div *ngIf="s.status === 'acceptee'" style="margin-top: 10px;">
+    <button [routerLink]="['/suggestions', s.id]" class="details-btn">
+      📋 Voir les détails
+    </button>
+  </div>
+
+  <div *ngIf="s.status !== 'refusee'" style="margin-top: 10px;">
+    <button class="like-btn" (click)="like(s)">👍 Like ({{ s.likes }})</button>
+    <button class="favorite-btn" (click)="addToFavorites(s)">
+      <span *ngIf="!s.isFavorite">⭐ Ajouter aux favoris</span>
+      <span *ngIf="s.isFavorite">🌟 Retirer des favoris</span>
+    </button>
   </div>
 
   <hr />

@@ -1,0 +1,124 @@
+<!-- Search Section -->
+<div class="search-container">
+  <div class="search-wrapper">
+    <div class="search-icon">🔍</div>
+    <input 
+      type="text" 
+      [(ngModel)]="searchText" 
+      placeholder="Rechercher par titre ou catégorie..." 
+      class="search-bar"
+    />
+    <div *ngIf="searchText" class="search-count">
+      {{ filteredSuggestions.length }} résultat(s)
+    </div>
+  </div>
+</div>
+
+<!-- Results Section -->
+<div *ngIf="filteredSuggestions.length > 0; else noResults" class="suggestions-grid">
+  <!-- Suggestion Card -->
+  <div *ngFor="let s of filteredSuggestions" class="suggestion-card" 
+       [class.favorite-card]="s.isFavorite"
+       [class.rejected-card]="s.status === 'refusee'">
+    
+    <!-- Card Header -->
+    <div class="card-header">
+      <div class="title-section">
+        <h3 class="suggestion-title">
+          {{ s.title }}
+          <span *ngIf="s.isFavorite" class="favorite-badge">★</span>
+        </h3>
+        <div class="meta-info">
+          <span class="category-badge">{{ s.category }}</span>
+          <span class="date">{{ s.date | date:'dd/MM/yyyy' }}</span>
+        </div>
+      </div>
+      
+      <!-- Status Badge -->
+      <span class="status-badge" [ngClass]="'status-' + s.status">
+        {{ 
+          s.status === 'acceptee' ? '✅ Acceptée' : 
+          s.status === 'refusee' ? '❌ Refusée' : 
+          '⏳ En attente'
+        }}
+      </span>
+    </div>
+
+    <!-- Card Body -->
+    <div class="card-body">
+      <p class="suggestion-description">{{ s.description }}</p>
+      
+      <!-- Stats -->
+      <div class="stats-container">
+        <div class="stat-item">
+          <span class="stat-label">Likes:</span>
+          <span class="stat-value">{{ s.likes }}</span>
+        </div>
+        <div class="stat-item">
+          <span class="stat-label">ID:</span>
+          <span class="stat-value">#{{ s.id }}</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Card Footer - Actions -->
+    <div class="card-footer">
+      <!-- Details Button (Only for accepted) -->
+      <div *ngIf="s.status === 'acceptee'" class="action-group">
+        <button 
+          [routerLink]="['/suggestions', s.id]" 
+          class="action-btn details-btn"
+        >
+          <span class="btn-icon">📋</span>
+          <span class="btn-text">Voir les détails</span>
+        </button>
+      </div>
+
+      <!-- Like & Favorite Buttons (Not for rejected) -->
+      <div *ngIf="s.status !== 'refusee'" class="action-group">
+        <button 
+          (click)="like(s)" 
+          class="action-btn like-btn"
+          [class.liked]="s.likes > 0"
+        >
+          <span class="btn-icon">👍</span>
+          <span class="btn-text">Like ({{ s.likes }})</span>
+        </button>
+        
+        <button 
+          (click)="addToFavorites(s)" 
+          class="action-btn favorite-btn"
+          [class.favorited]="s.isFavorite"
+        >
+          <span class="btn-icon">{{ s.isFavorite ? '★' : '☆' }}</span>
+          <span class="btn-text">
+            {{ s.isFavorite ? 'Retirer des favoris' : 'Ajouter aux favoris' }}
+          </span>
+        </button>
+      </div>
+
+      <!-- Rejected Message -->
+      <div *ngIf="s.status === 'refusee'" class="rejected-message">
+        <span class="warning-icon">⚠️</span>
+        <span class="warning-text">Cette suggestion a été refusée</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- No Results Template -->
+<ng-template #noResults>
+  <div class="empty-state">
+    <div class="empty-icon">🔍</div>
+    <h3>Aucune suggestion trouvée</h3>
+    <p *ngIf="searchText">
+      Aucun résultat pour "{{ searchText }}". Essayez d'autres termes.
+    </p>
+    <p *ngIf="!searchText">
+      Aucune suggestion disponible pour le moment.
+    </p>
+    <button *ngIf="searchText" (click)="searchText = ''" class="clear-search-btn">
+      Effacer la recherche
+    </button>
+  </div>
+</ng-template>
